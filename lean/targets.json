@@ -24,6 +24,30 @@
           "value": "Abbott 等人猜想相继弱测量的指针乘积永不低于 $-1/8$；一个具体且可精确验证的反例即可否定该猜想在任意秩下的解读。\n\n证明是直接的矩阵运算。记 $B=P_2P_3+P_3P_2$，在验证投影恒等式后有 $\\mu_3=\\tfrac14\\langle e_3,(P_1B+BP_1)e_3\\rangle=\\tfrac12\\operatorname{Re}\\langle P_1e_3,Be_3\\rangle=-1/6$。"
         }
       },
+      "review": {
+        "boundary_cases": "Not applicable (single instance).",
+        "correspondence": {
+          "conclusion": "$P_1,P_2,P_3$ are orthogonal projections, $e_3e_3^*$ is a density matrix, and $\\mu_3=-1/6<-1/8$, refuting the conjectured all-length lower bound $-1/8$.",
+          "correspondence": "The three matrices `witP1`, `witP2` and `witP3` reproduce the source's P_1, P_2 and P_3 entry by entry, and `witRho = diag(0,0,1)` is e_3e_3^*, the state of ψ=e_3. `muN witRho ![witP1,witP2,witP3]` unfolds to Tr(ρ J_{P1}(J_{P2}(P3))) = ¼⟨e_3,(P_1B+BP_1)e_3⟩, exactly the boxed quantity. The projection and density properties are included as conjuncts, matching the source's 'every required projection identity holds'. A hand check gives ½·(−3/4 − 3/4 + 1/2)/3 = −1/6, so the statement is true and closed, and it is labelled correctly as a supporting result.",
+          "definitions": "$\\mathcal J_P(X)=(PX+XP)/2$, $\\mu_3=\\operatorname{Tr}(\\rho\\,\\mathcal J_{P_1}(\\mathcal J_{P_2}(P_3)))$ as in eq. (quantity); $\\rho=e_3e_3^*$ is the pure state of $\\psi=e_3$. The three explicit $3\\times3$ matrices are given in the source.",
+          "hypotheses": "None; the projection and density properties are part of the claim (source: 'every required projection identity holds').",
+          "reviewer": "site-review-SrK6sUgYqRjK20KCyfdEgdwwet88NfiQwu174Ct4rEY",
+          "scope": "Original curated target direct-2ba176614ac464e293e6a5ad / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $P_1=\\frac13\\begin{pmatrix}1&1&-1\\\\1&1&-1\\\\-1&-1&1\\end{pmatrix}$, $P_2=\\begin{pmatrix}1&0&0\\\\0&1/2&1/2\\\\0&1/2&1/2\\end{pmatrix}$, $P_3=\\begin{pmatrix}1/2&0&1/2\\\\0&1&0\\\\1/2&0&1/2\\end{pmatrix}$ and $\\rho=e_3e_3^*$ with $e_3=(0,0,1)^{\\mathsf T}$. Then $P_1,P_2,P_3$ are orthogonal projections on $\\mathbb C^3$, $\\rho$ is a density matrix, and $\\mu_3=\\operatorname{Tr}(\\rho\\,\\mathcal J_{P_1}(\\mathcal J_{P_2}(P_3)))=-1/6$, where $\\mathcal J_P(X)=(PX+XP)/2$. In particular $\\mu_3<-1/8$."
+        },
+        "dependencies": "Only matrix arithmetic.",
+        "domains": "Fixed matrices in $M_3(\\mathbb C)$ with rational entries.",
+        "evidence": {
+          "audit_sha256": "c9d13989522e53c1890bfe0237d07ce261536d459e02799a041d1e8411915879",
+          "owner_pull_request": 1,
+          "proposal_sha256": "46cc21cd19be997342f628f693b47cd319d392c1152acf9b880c6067dec25bfb"
+        },
+        "nonvacuity": "Concrete statement; no hypotheses.",
+        "preparer": "site-publication-dc1f2e3623a0453ede56386b75caa44d3ea5da9e",
+        "reviewer": "site-review-SrK6sUgYqRjK20KCyfdEgdwwet88NfiQwu174Ct4rEY",
+        "source_sha256": "4b165abf82120499d0248cb0252cdf6ae4744fda2dd7b5826e74a9968cb6cd19",
+        "target_digest": "0664b2b01f6941776f3cdf9f06961e000f839345b8eeffe448ad14d0c2967bb5"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "dc1f2e3623a0453ede56386b75caa44d3ea5da9e",
         "sha256": "4b165abf82120499d0248cb0252cdf6ae4744fda2dd7b5826e74a9968cb6cd19"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0664b2b01f6941776f3cdf9f06961e000f839345b8eeffe448ad14d0c2967bb5"
     }
   }
