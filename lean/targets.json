@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-193728-B605-A-rational-three-projection-counterexample-to-the-sequential-we",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $P_1=\\frac13\\begin{pmatrix}1&1&-1\\\\1&1&-1\\\\-1&-1&1\\end{pmatrix}$, $P_2=\\begin{pmatrix}1&0&0\\\\0&1/2&1/2\\\\0&1/2&1/2\\end{pmatrix}$, $P_3=\\begin{pmatrix}1/2&0&1/2\\\\0&1&0\\\\1/2&0&1/2\\end{pmatrix}$ and $\\rho=e_3e_3^*$ with $e_3=(0,0,1)^{\\mathsf T}$. Then $P_1,P_2,P_3$ are orthogonal projections on $\\mathbb C^3$, $\\rho$ is a density matrix, and $\\mu_3=\\operatorname{Tr}(\\rho\\,\\mathcal J_{P_1}(\\mathcal J_{P_2}(P_3)))=-1/6$, where $\\mathcal J_P(X)=(PX+XP)/2$. In particular $\\mu_3<-1/8$.",
+          "title": "A rational three-projection counterexample to the sequential weak-pointer bound",
+          "value": "Abbott et al. conjectured that the sequential weak pointer product is never below $-1/8$; a concrete, exactly checkable counterexample settles the arbitrary-rank reading.\n\nThe proof is direct matrix arithmetic. With $B=P_2P_3+P_3P_2$ one has $\\mu_3=\\tfrac14\\langle e_3,(P_1B+BP_1)e_3\\rangle=\\tfrac12\\operatorname{Re}\\langle P_1e_3,Be_3\\rangle=-1/6$, after verifying the projection identities."
+        },
+        "zh": {
+          "statement": "设 $P_1=\\frac13\\begin{pmatrix}1&1&-1\\\\1&1&-1\\\\-1&-1&1\\end{pmatrix}$，$P_2=\\begin{pmatrix}1&0&0\\\\0&1/2&1/2\\\\0&1/2&1/2\\end{pmatrix}$，$P_3=\\begin{pmatrix}1/2&0&1/2\\\\0&1&0\\\\1/2&0&1/2\\end{pmatrix}$，$\\rho=e_3e_3^*$，其中 $e_3=(0,0,1)^{\\mathsf T}$。则 $P_1,P_2,P_3$ 是 $\\mathbb C^3$ 上的正交投影，$\\rho$ 是密度矩阵，且 $\\mu_3=\\operatorname{Tr}(\\rho\\,\\mathcal J_{P_1}(\\mathcal J_{P_2}(P_3)))=-1/6$，其中 $\\mathcal J_P(X)=(PX+XP)/2$。特别地 $\\mu_3<-1/8$。",
+          "title": "顺序弱指针乘积界的一个有理三投影反例",
+          "value": "Abbott 等人猜想相继弱测量的指针乘积永不低于 $-1/8$；一个具体且可精确验证的反例即可否定该猜想在任意秩下的解读。\n\n证明是直接的矩阵运算。记 $B=P_2P_3+P_3P_2$，在验证投影恒等式后有 $\\mu_3=\\tfrac14\\langle e_3,(P_1B+BP_1)e_3\\rangle=\\tfrac12\\operatorname{Re}\\langle P_1e_3,Be_3\\rangle=-1/6$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 269–274, 286–288",
+        "path": "README.md",
+        "prior_credit": "Found by Haobo Ma and Wenlin Zhang. It refutes the conjecture of Abbott, Silva, Wechs, Brunner and Branciard (Quantum 3, 194 (2019)).",
+        "revision": "dc1f2e3623a0453ede56386b75caa44d3ea5da9e",
+        "sha256": "4b165abf82120499d0248cb0252cdf6ae4744fda2dd7b5826e74a9968cb6cd19"
+      },
+      "state": "preparing",
+      "target_digest": "0664b2b01f6941776f3cdf9f06961e000f839345b8eeffe448ad14d0c2967bb5"
+    }
+  }
 }
