@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P_1=\\frac13\\begin{pmatrix}1&1&-1\\\\1&1&-1\\\\-1&-1&1\\end{pmatrix}$, $P_2=\\begin{pmatrix}1&0&0\\\\0&1/2&1/2\\\\0&1/2&1/2\\end{pmatrix}$, $P_3=\\begin{pmatrix}1/2&0&1/2\\\\0&1&0\\\\1/2&0&1/2\\end{pmatrix}$ and $\\rho=e_3e_3^*$ with $e_3=(0,0,1)^{\\mathsf T}$. Then $P_1,P_2,P_3$ are orthogonal projections on $\\mathbb C^3$, $\\rho$ is a density matrix, and $\\mu_3=\\operatorname{Tr}(\\rho\\,\\mathcal J_{P_1}(\\mathcal J_{P_2}(P_3)))=-1/6$, where $\\mathcal J_P(X)=(PX+XP)/2$. In particular $\\mu_3<-1/8$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen scoped ComplexOrder\n\n-- Source eq. (quantity): J_P(X) = (PX + XP)/2.\nnoncomputable def jordanMap {d : ℕ} (P X : Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  (1 / 2 : ℂ) • (P * X + X * P)\n\n-- Source eq. (quantity): X_1 = J_{P_1}(... J_{P_n}(I)), using J_{P_n}(I) = P_n.\nnoncomputable def nestedJordan {d n : ℕ} (P : Fin n → Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  (List.ofFn P).foldr jordanMap 1\n\n-- μ_n = Tr(ρ X_1).\nnoncomputable def muN {d n : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ)\n    (P : Fin n → Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  (Matrix.trace (ρ * nestedJordan P)).re\n\ndef IsOrthProj {d : ℕ} (P : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  P.IsHermitian ∧ P * P = P\n\ndef IsDensity {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\n-- Source Section 3: the rational witness on ℂ^3.\nnoncomputable def witP1 : Matrix (Fin 3) (Fin 3) ℂ :=\n  !![1 / 3, 1 / 3, -1 / 3; 1 / 3, 1 / 3, -1 / 3; -1 / 3, -1 / 3, 1 / 3]\n\nnoncomputable def witP2 : Matrix (Fin 3) (Fin 3) ℂ :=\n  !![1, 0, 0; 0, 1 / 2, 1 / 2; 0, 1 / 2, 1 / 2]\n\nnoncomputable def witP3 : Matrix (Fin 3) (Fin 3) ℂ :=\n  !![1 / 2, 0, 1 / 2; 0, 1, 0; 1 / 2, 0, 1 / 2]\n\n-- ρ = e_3 e_3^*, ψ = e_3 = (0,0,1)ᵀ.\nnoncomputable def witRho : Matrix (Fin 3) (Fin 3) ℂ :=\n  !![0, 0, 0; 0, 0, 0; 0, 0, 1]\n\ndef wishpool_target_prop : Prop :=\n  IsOrthProj witP1 ∧ IsOrthProj witP2 ∧ IsOrthProj witP3 ∧ IsDensity witRho ∧\n  muN witRho ![witP1, witP2, witP3] = -1 / 6 ∧\n  muN witRho ![witP1, witP2, witP3] < -1 / 8\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-dc1f2e3623a0453ede56386b75caa44d3ea5da9e",
+  "reading": {
+    "en": {
+      "contribution": "The proof is direct matrix arithmetic. With $B=P_2P_3+P_3P_2$ one has $\\mu_3=\\tfrac14\\langle e_3,(P_1B+BP_1)e_3\\rangle=\\tfrac12\\operatorname{Re}\\langle P_1e_3,Be_3\\rangle=-1/6$, after verifying the projection identities.",
+      "credit": "Found by Haobo Ma and Wenlin Zhang. It refutes the conjecture of Abbott, Silva, Wechs, Brunner and Branciard (Quantum 3, 194 (2019)).",
+      "motivation": "Abbott et al. conjectured that the sequential weak pointer product is never below $-1/8$; a concrete, exactly checkable counterexample settles the arbitrary-rank reading.",
+      "statement": "Let $P_1=\\frac13\\begin{pmatrix}1&1&-1\\\\1&1&-1\\\\-1&-1&1\\end{pmatrix}$, $P_2=\\begin{pmatrix}1&0&0\\\\0&1/2&1/2\\\\0&1/2&1/2\\end{pmatrix}$, $P_3=\\begin{pmatrix}1/2&0&1/2\\\\0&1&0\\\\1/2&0&1/2\\end{pmatrix}$ and $\\rho=e_3e_3^*$ with $e_3=(0,0,1)^{\\mathsf T}$. Then $P_1,P_2,P_3$ are orthogonal projections on $\\mathbb C^3$, $\\rho$ is a density matrix, and $\\mu_3=\\operatorname{Tr}(\\rho\\,\\mathcal J_{P_1}(\\mathcal J_{P_2}(P_3)))=-1/6$, where $\\mathcal J_P(X)=(PX+XP)/2$. In particular $\\mu_3<-1/8$.",
+      "title": "A rational three-projection counterexample to the sequential weak-pointer bound"
+    },
+    "zh": {
+      "contribution": "证明是直接的矩阵运算。记 $B=P_2P_3+P_3P_2$，在验证投影恒等式后有 $\\mu_3=\\tfrac14\\langle e_3,(P_1B+BP_1)e_3\\rangle=\\tfrac12\\operatorname{Re}\\langle P_1e_3,Be_3\\rangle=-1/6$。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 给出。它驳斥了 Abbott、Silva、Wechs、Brunner 与 Branciard（Quantum 3, 194 (2019)）的猜想。",
+      "motivation": "Abbott 等人猜想相继弱测量的指针乘积永不低于 $-1/8$；一个具体且可精确验证的反例即可否定该猜想在任意秩下的解读。",
+      "statement": "设 $P_1=\\frac13\\begin{pmatrix}1&1&-1\\\\1&1&-1\\\\-1&-1&1\\end{pmatrix}$，$P_2=\\begin{pmatrix}1&0&0\\\\0&1/2&1/2\\\\0&1/2&1/2\\end{pmatrix}$，$P_3=\\begin{pmatrix}1/2&0&1/2\\\\0&1&0\\\\1/2&0&1/2\\end{pmatrix}$，$\\rho=e_3e_3^*$，其中 $e_3=(0,0,1)^{\\mathsf T}$。则 $P_1,P_2,P_3$ 是 $\\mathbb C^3$ 上的正交投影，$\\rho$ 是密度矩阵，且 $\\mu_3=\\operatorname{Tr}(\\rho\\,\\mathcal J_{P_1}(\\mathcal J_{P_2}(P_3)))=-1/6$，其中 $\\mathcal J_P(X)=(PX+XP)/2$。特别地 $\\mu_3<-1/8$。",
+      "title": "顺序弱指针乘积界的一个有理三投影反例"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-193728-B605-A-rational-three-projection-counterexample-to-the-sequential-we",
+  "review_scope": {
+    "boundary_cases": "Not applicable (single instance).",
+    "correspondence": {
+      "conclusion": "$P_1,P_2,P_3$ are orthogonal projections, $e_3e_3^*$ is a density matrix, and $\\mu_3=-1/6<-1/8$, refuting the conjectured all-length lower bound $-1/8$.",
+      "correspondence": "The three matrices `witP1`, `witP2` and `witP3` reproduce the source's P_1, P_2 and P_3 entry by entry, and `witRho = diag(0,0,1)` is e_3e_3^*, the state of ψ=e_3. `muN witRho ![witP1,witP2,witP3]` unfolds to Tr(ρ J_{P1}(J_{P2}(P3))) = ¼⟨e_3,(P_1B+BP_1)e_3⟩, exactly the boxed quantity. The projection and density properties are included as conjuncts, matching the source's 'every required projection identity holds'. A hand check gives ½·(−3/4 − 3/4 + 1/2)/3 = −1/6, so the statement is true and closed, and it is labelled correctly as a supporting result.",
+      "definitions": "$\\mathcal J_P(X)=(PX+XP)/2$, $\\mu_3=\\operatorname{Tr}(\\rho\\,\\mathcal J_{P_1}(\\mathcal J_{P_2}(P_3)))$ as in eq. (quantity); $\\rho=e_3e_3^*$ is the pure state of $\\psi=e_3$. The three explicit $3\\times3$ matrices are given in the source.",
+      "hypotheses": "None; the projection and density properties are part of the claim (source: 'every required projection identity holds').",
+      "reviewer": "site-review-SrK6sUgYqRjK20KCyfdEgdwwet88NfiQwu174Ct4rEY",
+      "scope": "Original curated target direct-2ba176614ac464e293e6a5ad / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $P_1=\\frac13\\begin{pmatrix}1&1&-1\\\\1&1&-1\\\\-1&-1&1\\end{pmatrix}$, $P_2=\\begin{pmatrix}1&0&0\\\\0&1/2&1/2\\\\0&1/2&1/2\\end{pmatrix}$, $P_3=\\begin{pmatrix}1/2&0&1/2\\\\0&1&0\\\\1/2&0&1/2\\end{pmatrix}$ and $\\rho=e_3e_3^*$ with $e_3=(0,0,1)^{\\mathsf T}$. Then $P_1,P_2,P_3$ are orthogonal projections on $\\mathbb C^3$, $\\rho$ is a density matrix, and $\\mu_3=\\operatorname{Tr}(\\rho\\,\\mathcal J_{P_1}(\\mathcal J_{P_2}(P_3)))=-1/6$, where $\\mathcal J_P(X)=(PX+XP)/2$. In particular $\\mu_3<-1/8$."
+    },
+    "dependencies": "Only matrix arithmetic.",
+    "domains": "Fixed matrices in $M_3(\\mathbb C)$ with rational entries.",
+    "nonvacuity": "Concrete statement; no hypotheses.",
+    "preparer": "site-publication-dc1f2e3623a0453ede56386b75caa44d3ea5da9e",
+    "reviewer": "site-review-SrK6sUgYqRjK20KCyfdEgdwwet88NfiQwu174Ct4rEY",
+    "source_sha256": "4b165abf82120499d0248cb0252cdf6ae4744fda2dd7b5826e74a9968cb6cd19",
+    "target_digest": "0664b2b01f6941776f3cdf9f06961e000f839345b8eeffe448ad14d0c2967bb5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 269–274, 286–288",
+    "path": "README.md",
+    "prior_credit": "Found by Haobo Ma and Wenlin Zhang. It refutes the conjecture of Abbott, Silva, Wechs, Brunner and Branciard (Quantum 3, 194 (2019)).",
+    "revision": "dc1f2e3623a0453ede56386b75caa44d3ea5da9e",
+    "sha256": "4b165abf82120499d0248cb0252cdf6ae4744fda2dd7b5826e74a9968cb6cd19"
+  },
+  "source_digest": "4b165abf82120499d0248cb0252cdf6ae4744fda2dd7b5826e74a9968cb6cd19",
+  "sources": {
+    "README.md": {
+      "sha256": "4b165abf82120499d0248cb0252cdf6ae4744fda2dd7b5826e74a9968cb6cd19"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder\n\n-- Source eq. (quantity): J_P(X) = (PX + XP)/2.\nnoncomputable def jordanMap {d : ℕ} (P X : Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  (1 / 2 : ℂ) • (P * X + X * P)\n\n-- Source eq. (quantity): X_1 = J_{P_1}(... J_{P_n}(I)), using J_{P_n}(I) = P_n.\nnoncomputable def nestedJordan {d n : ℕ} (P : Fin n → Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  (List.ofFn P).foldr jordanMap 1\n\n-- μ_n = Tr(ρ X_1).\nnoncomputable def muN {d n : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ)\n    (P : Fin n → Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  (Matrix.trace (ρ * nestedJordan P)).re\n\ndef IsOrthProj {d : ℕ} (P : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  P.IsHermitian ∧ P * P = P\n\ndef IsDensity {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\n-- Source Section 3: the rational witness on ℂ^3.\nnoncomputable def witP1 : Matrix (Fin 3) (Fin 3) ℂ :=\n  !![1 / 3, 1 / 3, -1 / 3; 1 / 3, 1 / 3, -1 / 3; -1 / 3, -1 / 3, 1 / 3]\n\nnoncomputable def witP2 : Matrix (Fin 3) (Fin 3) ℂ :=\n  !![1, 0, 0; 0, 1 / 2, 1 / 2; 0, 1 / 2, 1 / 2]\n\nnoncomputable def witP3 : Matrix (Fin 3) (Fin 3) ℂ :=\n  !![1 / 2, 0, 1 / 2; 0, 1, 0; 1 / 2, 0, 1 / 2]\n\n-- ρ = e_3 e_3^*, ψ = e_3 = (0,0,1)ᵀ.\nnoncomputable def witRho : Matrix (Fin 3) (Fin 3) ℂ :=\n  !![0, 0, 0; 0, 0, 0; 0, 0, 1]\n\ndef wishpool_target_prop : Prop :=\n  IsOrthProj witP1 ∧ IsOrthProj witP2 ∧ IsOrthProj witP3 ∧ IsDensity witRho ∧\n  muN witRho ![witP1, witP2, witP3] = -1 / 6 ∧\n  muN witRho ![witP1, witP2, witP3] < -1 / 8\n",
+    "state": "preparing",
+    "target_digest": "0664b2b01f6941776f3cdf9f06961e000f839345b8eeffe448ad14d0c2967bb5"
+  },
+  "target_id": "proposition"
+}
